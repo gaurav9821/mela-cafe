@@ -5,12 +5,11 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CalendarDays, Clock, Minus, Phone, Plus, Users } from "lucide-react";
 import confetti from "canvas-confetti";
 import { siteConfig } from "@/config/site";
+import { MAX_GUESTS, reservationSessions as sessions } from "@/lib/reservations/request";
+import { ReservationRequestForm } from "./ReservationRequestForm";
 import { cn } from "@/lib/cn";
 
-const sessions = ["Lunch", "Afternoon", "Evening"] as const;
 type Session = (typeof sessions)[number];
-
-const MAX_GUESTS = 12;
 const subscribe = () => () => {};
 
 function upcomingDays(count: number) {
@@ -25,12 +24,21 @@ function upcomingDays(count: number) {
 
 const fmt = (d: Date, opts: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(siteConfig.locale, opts).format(d);
 
-export function ReservationFallback() {
+const isoDate = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+export function ReservationPlanner({ emailEnabled }: { emailEnabled: boolean }) {
   const isClient = useSyncExternalStore(subscribe, () => true, () => false);
   const shouldReduceMotion = useReducedMotion();
   const [guests, setGuests] = useState(2);
   const [dayIndex, setDayIndex] = useState(0);
   const [session, setSession] = useState<Session | null>(null);
+  const [startedAt, setStartedAt] = useState<number | null>(null);
+
+  const chooseSession = (s: Session) => {
+    setSession(s);
+    setStartedAt((t) => t ?? Date.now());
+  };
 
   const days = isClient ? upcomingDays(14) : [];
   const day = days[dayIndex];
@@ -131,7 +139,7 @@ export function ReservationFallback() {
                 key={s}
                 type="button"
                 aria-pressed={isSelected}
-                onClick={() => setSession(s)}
+                onClick={() => chooseSession(s)}
                 className={cn(
                   "rounded-2xl py-4 text-base font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest focus-visible:ring-offset-2",
                   isSelected ? "bg-forest text-cream shadow-lg ring-2 ring-marigold" : "bg-marigold text-charcoal hover:-translate-y-0.5 hover:shadow-md"
@@ -143,12 +151,25 @@ export function ReservationFallback() {
           })}
         </div>
         <p className="mt-3 text-sm text-charcoal-muted">
-          Our team will confirm exact times and availability when you call.
+          {emailEnabled
+            ? "Send us your details below and our team will confirm the exact time and availability."
+            : "Our team will confirm exact times and availability when you call."}
         </p>
       </fieldset>
 
+      {emailEnabled && session && day && startedAt && (
+        <ReservationRequestForm
+          key={`${guests}-${dayIndex}-${session}`}
+          guests={guests}
+          date={isoDate(day)}
+          dateLabel={fmt(day, { weekday: "long", day: "numeric", month: "long" })}
+          session={session}
+          startedAt={startedAt}
+        />
+      )}
+
       <AnimatePresence>
-        {session && day && (
+        {!emailEnabled && session && day && (
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}

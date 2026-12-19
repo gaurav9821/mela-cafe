@@ -12,7 +12,7 @@ export const siteConfig: SiteConfig = {
   locale: "en-GB",
   currency: "GBP",
   phone: "01753 965505",
-  email: null,
+  email: "melapanjab@gmail.com",
   address: null,
   directionsUrl: null,
   openingHours: null,

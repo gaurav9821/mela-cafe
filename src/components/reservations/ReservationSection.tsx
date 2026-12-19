@@ -1,6 +1,7 @@
 import { resolveReservationProvider } from "@/lib/reservations";
 import { Button } from "@/components/ui/Button";
-import { ReservationFallback } from "./ReservationFallback";
+import { isEmailConfigured } from "@/lib/email";
+import { ReservationPlanner } from "./ReservationPlanner";
 
 export function ReservationSection() {
   const provider = resolveReservationProvider();
@@ -53,5 +54,5 @@ export function ReservationSection() {
     );
   }
 
-  return <ReservationFallback />;
+  return <ReservationPlanner emailEnabled={isEmailConfigured()} />;
 }
