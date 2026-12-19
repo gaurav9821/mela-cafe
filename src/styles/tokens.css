@@ -1,0 +1,26 @@
+@theme {
+  --color-forest: #18382E;
+  --color-forest-light: #234D40;
+  --color-forest-dark: #10261F;
+
+  --color-cream: #F5F0E7;
+  --color-cream-light: #FAF7F2;
+  --color-cream-dark: #EAE2D2;
+
+  --color-gold: #C5A46D;
+  --color-gold-light: #D4BA8C;
+  --color-gold-dark: #B08D54;
+
+  --color-charcoal: #242424;
+  --color-charcoal-muted: #555555;
+
+  --color-white: #FFFFFF;
+
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-full: 9999px;
+}
