@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { PageBanner } from "@/components/decor/PageBanner";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -10,15 +10,12 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="py-16 sm:py-20 bg-cream">
-      <Container className="max-w-3xl space-y-8">
-        <SectionHeading
-          eyebrow="Legal & Privacy"
-          title="Privacy & Cookie Policy"
-          description="How Mela Café handles your privacy in accordance with UK GDPR."
-        />
+    <>
+      <PageBanner eyebrow="Legal & privacy" title="Privacy & cookie policy" description={`How ${siteConfig.name} handles your privacy under UK GDPR.`} />
+      <div className="bg-cream">
+      <Container className="py-12 sm:py-16 max-w-3xl space-y-8">
 
-        <div className="bg-white p-8 rounded-sm border border-cream-dark space-y-6 text-sm text-charcoal-muted leading-relaxed">
+        <div className="bg-white p-8 rounded-3xl shadow-md ring-1 ring-cream-dark space-y-6 text-sm text-charcoal-muted leading-relaxed">
           <section className="space-y-2">
             <h2 className="font-serif text-xl text-forest">1. Data We Collect</h2>
             <p>
@@ -56,5 +53,6 @@ export default function PrivacyPage() {
         </div>
       </Container>
     </div>
+    </>
   );
 }

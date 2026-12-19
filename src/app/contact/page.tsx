@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { PageBanner } from "@/components/decor/PageBanner";
 import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/config/site";
 
@@ -13,18 +13,15 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="py-16 sm:py-20 bg-cream">
-      <Container className="space-y-12">
-        <SectionHeading
-          eyebrow="Get in Touch"
-          title="Visit or call Mela"
-          description="We look forward to welcoming you. For table bookings or enquiries, please reach out below."
-        />
+    <>
+      <PageBanner eyebrow="Get in touch" title="Come and say hello" description="Call us for bookings and enquiries, or drop by for chai and a samosa." />
+      <div className="bg-cream mela-dots">
+      <Container className="py-12 sm:py-16 space-y-12">
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div className="bg-white p-8 rounded-sm border border-cream-dark space-y-4">
+          <div className="space-y-4 rounded-3xl border-t-8 border-t-saffron bg-white p-8 shadow-md">
             <div className="inline-flex items-center gap-2.5 text-forest font-serif text-xl">
-              <Phone className="h-5 w-5 text-gold-dark" aria-hidden="true" />
+              <Phone className="h-5 w-5 text-rose" aria-hidden="true" />
               <h2>Telephone &amp; Email</h2>
             </div>
             {siteConfig.phone && (
@@ -54,9 +51,9 @@ export default function ContactPage() {
             )}
           </div>
 
-          <div className="bg-white p-8 rounded-sm border border-cream-dark space-y-4">
+          <div className="space-y-4 rounded-3xl border-t-8 border-t-teal bg-white p-8 shadow-md">
             <div className="inline-flex items-center gap-2.5 text-forest font-serif text-xl">
-              <MapPin className="h-5 w-5 text-gold-dark" aria-hidden="true" />
+              <MapPin className="h-5 w-5 text-rose" aria-hidden="true" />
               <h2>Address</h2>
             </div>
             {siteConfig.address ? (
@@ -80,9 +77,9 @@ export default function ContactPage() {
             )}
           </div>
 
-          <div className="bg-white p-8 rounded-sm border border-cream-dark space-y-4">
+          <div className="space-y-4 rounded-3xl border-t-8 border-t-rose bg-white p-8 shadow-md">
             <div className="inline-flex items-center gap-2.5 text-forest font-serif text-xl">
-              <Clock className="h-5 w-5 text-gold-dark" aria-hidden="true" />
+              <Clock className="h-5 w-5 text-rose" aria-hidden="true" />
               <h2>Opening Hours</h2>
             </div>
             {siteConfig.openingHours && siteConfig.openingHours.length > 0 ? (
@@ -103,7 +100,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        <div className="bg-forest text-cream p-8 sm:p-10 rounded-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="bg-gradient-to-r from-forest via-teal to-plum text-cream p-8 sm:p-10 rounded-3xl shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-2">
             <h2 className="font-serif text-2xl sm:text-3xl">
               Planning a visit with friends or family?
@@ -118,5 +115,6 @@ export default function ContactPage() {
         </div>
       </Container>
     </div>
+    </>
   );
 }

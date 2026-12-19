@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
 
 export function LocationSection() {
   return (
-    <section className="py-20 sm:py-24 bg-cream">
+    <section className="bg-cream-light py-20 sm:py-28">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5 space-y-6">
@@ -21,9 +21,9 @@ export function LocationSection() {
           </div>
 
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="bg-white p-6 rounded-sm border border-cream-dark space-y-3">
+            <div className="space-y-3 rounded-3xl border-t-8 border-saffron bg-white p-7 shadow-md">
               <div className="inline-flex items-center gap-2 text-forest font-serif text-lg">
-                <MapPin className="h-5 w-5 text-gold-dark" aria-hidden="true" />
+                <MapPin className="h-5 w-5 text-rose" aria-hidden="true" />
                 <h3>Location</h3>
               </div>
               {siteConfig.address ? (
@@ -40,9 +40,9 @@ export function LocationSection() {
               )}
             </div>
 
-            <div className="bg-white p-6 rounded-sm border border-cream-dark space-y-3">
+            <div className="space-y-3 rounded-3xl border-t-8 border-teal bg-white p-7 shadow-md">
               <div className="inline-flex items-center gap-2 text-forest font-serif text-lg">
-                <Clock className="h-5 w-5 text-gold-dark" aria-hidden="true" />
+                <Clock className="h-5 w-5 text-rose" aria-hidden="true" />
                 <h3>Opening Hours</h3>
               </div>
               {siteConfig.openingHours && siteConfig.openingHours.length > 0 ? (
@@ -62,7 +62,7 @@ export function LocationSection() {
               {siteConfig.phone && (
                 <a
                   href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
-                  className="inline-flex items-center gap-2 text-sm font-medium text-forest hover:text-gold-dark pt-1"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-forest hover:text-rose pt-1"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   <span>{siteConfig.phone}</span>

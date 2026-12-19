@@ -1,10 +1,8 @@
-export type GalleryCategory = "food" | "beverages" | "sweets" | "interior" | "exterior";
+export type GalleryCategory = "food" | "sweets" | "drinks" | "cafe";
 
 export interface GalleryItem {
   id: string;
-  title: string;
   alt: string;
   category: GalleryCategory;
-  src: string | null;
-  aspectRatio: "square" | "portrait" | "landscape";
+  src: string;
 }

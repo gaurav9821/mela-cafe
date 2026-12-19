@@ -2,67 +2,58 @@ import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
+import { Mandala } from "@/components/decor/Mandala";
+import { siteConfig } from "@/config/site";
 
 export function StorySection() {
   return (
-    <section className="py-20 sm:py-28 bg-cream-light border-y border-cream-dark">
-      <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Photography Collage */}
-          <Reveal className="lg:col-span-6">
-            <div className="grid grid-cols-12 gap-4 items-center">
-              <div className="col-span-7 relative aspect-[3/4] rounded-sm overflow-hidden border border-cream-dark shadow-lg">
+    <section className="relative overflow-hidden bg-teal py-20 text-cream sm:py-28">
+      <div aria-hidden="true" className="absolute inset-0 phulkari-lattice opacity-[0.08]" />
+      <Mandala className="-right-24 -top-24 h-96 w-96 text-marigold/20" />
+      <Container className="relative">
+        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-16">
+          <Reveal direction="left" className="lg:col-span-6">
+            <div className="relative mx-auto max-w-lg">
+              <div className="relative aspect-[4/3] -rotate-2 overflow-hidden rounded-3xl border-4 border-cream shadow-2xl">
                 <Image
-                  src="/images/cafe/mela-25.jpeg"
-                  alt="Evening ambience inside Mela Café"
+                  src="/images/cafe/mela-79.jpeg"
+                  alt="Inside Mela: tables, pendant lights and the sweets counter"
                   fill
-                  sizes="(max-width: 1024px) 60vw, 30vw"
+                  sizes="(max-width: 1024px) 90vw, 512px"
                   className="object-cover"
                 />
               </div>
-              <div className="col-span-5 space-y-4">
-                <div className="relative aspect-square rounded-sm overflow-hidden border border-cream-dark shadow-md">
-                  <Image
-                    src="/images/cafe/mela-50.jpeg"
-                    alt="Handmade almond barfi"
-                    fill
-                    sizes="(max-width: 1024px) 40vw, 20vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="p-5 bg-forest text-cream rounded-sm border border-gold/30">
-                  <p className="font-serif italic text-lg leading-snug text-gold-light">
-                    &ldquo;Where the past meets the plate.&rdquo;
-                  </p>
-                  <p className="mt-2 text-xs uppercase tracking-[0.18em] text-cream/70">
-                    Mela Kitchen
-                  </p>
-                </div>
+              <div className="absolute -bottom-10 -right-4 aspect-square w-40 rotate-6 overflow-hidden rounded-2xl border-4 border-cream shadow-xl sm:w-48">
+                <Image
+                  src="/images/cafe/mela-81.jpeg"
+                  alt="The hot food counter with curries and toppings"
+                  fill
+                  sizes="192px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="absolute -top-6 -left-4 -rotate-6 rounded-2xl bg-plum px-5 py-3 shadow-xl">
+                <p lang="pa" className="font-display text-2xl leading-none">
+                  ਜੀ ਆਇਆਂ ਨੂੰ
+                </p>
+                <p className="mt-1 text-[11px] uppercase tracking-[0.2em] text-cream/90">Welcome</p>
               </div>
             </div>
           </Reveal>
 
-          {/* Editorial Narrative */}
-          <Reveal delay={0.1} className="lg:col-span-6 space-y-6">
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-forest-light">
-              Our Story
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-forest font-normal leading-tight">
-              A gathering place built on warmth, spice, and hospitality.
+          <Reveal direction="right" delay={0.1} className="space-y-6 pt-8 lg:col-span-6 lg:pt-0">
+            <p className="font-display text-sm uppercase tracking-[0.3em] text-marigold">Our story</p>
+            <h2 className="font-serif text-3xl font-normal leading-tight sm:text-4xl lg:text-5xl">
+              A little Panjabi <span className="text-marigold">melā</span>, every day of the week.
             </h2>
-            <p className="text-base sm:text-lg text-charcoal-muted leading-relaxed">
-              In India, a <em>mela</em> is a festival — a lively coming-together of
-              neighbours, families, flavours, and stories. We created Mela Café to bring
-              that same spirit into a contemporary British café setting.
-            </p>
-            <p className="text-base text-charcoal-muted leading-relaxed">
-              Whether you&apos;re stopping in for a quick samosa and masala chai,
-              sharing plates of chaat with friends, or sitting down to a comforting
-              Punjabi meal, every dish is vegetarian and prepared fresh with care.
-            </p>
+            {siteConfig.story.map((paragraph) => (
+              <p key={paragraph} className="text-base leading-relaxed text-cream/85 sm:text-lg">
+                {paragraph}
+              </p>
+            ))}
             <div className="pt-2">
-              <Button href="/about" variant="outline">
-                Read Our Story
+              <Button href="/about" variant="primary" className="rounded-full bg-marigold hover:bg-gold-light">
+                Read our story
               </Button>
             </div>
           </Reveal>

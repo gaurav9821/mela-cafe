@@ -11,6 +11,8 @@ export interface OpeningHour {
 export interface SiteConfig {
   name: string;
   shortName: string;
+  nativeName: string;
+  brandSubtitle: string;
   tagline: string;
   description: string;
   url: string;
@@ -29,4 +31,5 @@ export interface SiteConfig {
   openingHours: OpeningHour[] | null;
   socials: SocialLink[];
   dietaryNote: string;
+  story: string[];
 }

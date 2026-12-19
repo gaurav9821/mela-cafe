@@ -2,14 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion, useReducedMotion } from "motion/react";
 import { mainNav } from "@/config/navigation";
 import { cn } from "@/lib/cn";
 
 export function Navigation() {
   const pathname = usePathname();
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-8">
+    <nav
+      aria-label="Primary navigation"
+      className="hidden lg:flex items-center gap-1 bg-cream-light/80 border border-cream-dark rounded-full px-2 py-1.5"
+    >
       {mainNav.map((item) => {
         const isActive =
           item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
@@ -20,19 +25,26 @@ export function Navigation() {
             href={item.href}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "relative text-sm tracking-wide transition-colors duration-200 py-1",
+              "relative px-4 py-1.5 text-sm tracking-wide rounded-full transition-colors duration-200 z-10",
               isActive
-                ? "text-forest font-medium"
+                ? "text-cream font-medium"
                 : "text-charcoal hover:text-forest"
             )}
           >
-            {item.label}
             {isActive && (
-              <span
+              <motion.span
+                layoutId="nav-active-pill"
+                transition={{
+                  type: "spring",
+                  stiffness: 380,
+                  damping: 32,
+                  duration: shouldReduceMotion ? 0 : undefined,
+                }}
                 aria-hidden="true"
-                className="absolute bottom-0 left-0 right-0 h-0.5 bg-gold"
+                className="absolute inset-0 bg-forest rounded-full -z-10 shadow-xs"
               />
             )}
+            {item.label}
           </Link>
         );
       })}

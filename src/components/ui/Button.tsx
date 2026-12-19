@@ -54,6 +54,13 @@ export function Button(props: ButtonProps) {
   );
 
   if (props.href !== undefined) {
+    if (/^(tel|mailto):/.test(props.href)) {
+      return (
+        <a href={props.href} className={classes}>
+          {children}
+        </a>
+      );
+    }
     if (props.external) {
       return (
         <a

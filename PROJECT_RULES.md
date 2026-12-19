@@ -76,6 +76,8 @@ only. Look for console errors.
 ## 6. Version facts (verified, do not re-litigate without cause)
 
 - Next.js 16 · React 19 · TypeScript 5 (strict)
+- npm: the default registry is an intranet Artifactory that is unreachable off-VPN. If you install from registry.npmjs.org, verify lockfile `integrity` hashes against the public registry. Never commit `strict-ssl=false`.
+- Headless Chrome on Windows enforces a ~512px minimum window width, so mobile screenshots below that are cropped, not overflowing.
 - Tailwind CSS v4 — CSS-first, **no** `tailwind.config.ts`, **no** `postcss.config.*`.
   Wired via `turbopack.rules` + `@tailwindcss/turbopack` in `next.config.ts`.
 - `cacheComponents: true` is on by default in Next 16 scaffolds.
@@ -88,4 +90,4 @@ only. Look for console errors.
 Work proceeds through the phases in `ARCHITECTURE.md`. Each phase ends with a passing
 build and a git commit. Do not start a phase before the previous one is approved.
 
-Current phase: **0 — Discovery & Architecture (awaiting approval)**.
+Current phase: **5 — Quality & polish** (Phases 1–4 complete).

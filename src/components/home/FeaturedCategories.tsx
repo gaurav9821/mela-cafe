@@ -4,86 +4,94 @@ import { ArrowUpRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
+import { cn } from "@/lib/cn";
 
 const categories = [
   {
     id: "starters",
     title: "Starters & Chaat",
-    subtitle: "Samosas, Gol Gappe, Aloo Tikki & Sizzlers",
-    image: "/images/cafe/mela-01.jpeg",
-    alt: "Samosa chaat garnished with pomegranate, yoghurt and chutneys",
+    subtitle: "Samosas, gol gappe, pakore, āloo tikkī chaat",
+    image: "/images/cafe/mela-39.jpeg",
+    alt: "Samosas, pakore and chutneys spread across the table",
+    card: "bg-saffron",
+    tilt: "-rotate-2",
   },
   {
     id: "mains",
-    title: "Traditional Mains",
-    subtitle: "Mela Special Combo, Makki di Roti & Saag, Dal Makhni",
-    image: "/images/cafe/mela-03.jpeg",
-    alt: "Traditional Punjabi main course dishes freshly prepared at Mela",
+    title: "Panjabi Mains",
+    subtitle: "Makkī dī rotī & saag, chole bhature, dāl makhnī",
+    image: "/images/cafe/mela-67.jpeg",
+    alt: "Chole with two bhature and salad",
+    card: "bg-teal",
+    tilt: "rotate-2",
   },
   {
     id: "desserts",
-    title: "Fresh Mithai & Sweets",
-    subtitle: "Barfi, Gulab Jamun, Jalebi, Kulfi & Faluda",
-    image: "/images/cafe/mela-10.jpeg",
-    alt: "Handmade Indian barfi squares garnished with pistachios",
+    title: "Mithāī & Desserts",
+    subtitle: "Barfī, gulāb jāmun, jalebī, kulfi, faludā",
+    image: "/images/cafe/mela-04.jpeg",
+    alt: "A box of assorted mithāī",
+    card: "bg-rose",
+    tilt: "-rotate-1",
   },
   {
     id: "drinks",
-    title: "Chai, Coffee & Lassi",
-    subtitle: "Masala Tea, Mango Lassi, Rose Lemonade & Espresso",
-    image: "/images/cafe/mela-50.jpeg",
-    alt: "Almond barfi and café refreshments",
+    title: "Chai, Lassī & Coffee",
+    subtitle: "Masālā tea, mango lassī, rose lemonade, latte",
+    image: "/images/cafe/mela-19.jpeg",
+    alt: "Cups of masālā tea, latte and hot chocolate",
+    card: "bg-plum",
+    tilt: "rotate-1",
   },
 ];
 
 export function FeaturedCategories() {
   return (
-    <section className="py-20 sm:py-24 bg-cream">
+    <section className="relative bg-cream py-20 sm:py-28 mela-dots">
       <Container>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
-            eyebrow="What We Serve"
-            title="Crafted for every craving"
-            description="From crisp street-style chaat and comforting Punjabi classics to handmade mithai and freshly brewed masala chai."
+            eyebrow="What we serve"
+            title="Something for every craving"
+            description="Street-style chaat, home-style Panjabi cooking, trays of fresh mithāī and a proper cup of masālā tea."
           />
           <Link
             href="/menu"
-            className="inline-flex items-center gap-1.5 text-sm font-medium uppercase tracking-wider text-forest hover:text-gold-dark transition-colors shrink-0"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-rose hover:text-plum"
           >
-            <span>View Full Menu</span>
+            View full menu
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <StaggerGroup className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((cat) => (
             <StaggerItem key={cat.id}>
               <Link
                 href={`/menu#${cat.id}`}
-                className="group block bg-white rounded-sm overflow-hidden border border-cream-dark hover:border-gold transition-colors duration-300 shadow-xs"
+                className={cn(
+                  "group block rounded-3xl p-3 text-white shadow-lg transition-all duration-300 hover:-translate-y-2 hover:rotate-0 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-marigold",
+                  cat.card,
+                  cat.tilt
+                )}
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-forest/5">
+                <div className="relative aspect-square overflow-hidden rounded-2xl">
                   <Image
                     src={cat.image}
                     alt={cat.alt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                 </div>
-                <div className="p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-serif text-xl text-forest group-hover:text-gold-dark transition-colors">
-                      {cat.title}
-                    </h3>
-                    <ArrowUpRight
-                      className="h-4 w-4 text-gold-dark opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all"
-                      aria-hidden="true"
-                    />
+                <div className="flex items-start justify-between gap-2 px-2 pt-4 pb-2">
+                  <div>
+                    <h3 className="font-serif text-xl">{cat.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-white/85">{cat.subtitle}</p>
                   </div>
-                  <p className="mt-1.5 text-sm text-charcoal-muted leading-relaxed">
-                    {cat.subtitle}
-                  </p>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/20 transition-transform group-hover:rotate-45">
+                    <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
                 </div>
               </Link>
             </StaggerItem>

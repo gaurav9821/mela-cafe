@@ -10,6 +10,7 @@ export interface MenuItem {
   allergens: Allergen[];
   veganOption: boolean;
   isHighlight?: boolean;
+  image?: { src: string; alt: string };
 }
 
 export interface MenuCategory {

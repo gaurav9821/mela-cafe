@@ -501,7 +501,7 @@ worth doing when staff need to edit the menu without a deploy.
 Blocking Phase 1 (foundation):
 
 1. **Logo / brand assets** — is there a logo file, or should the wordmark be set in type?
-2. **Typeface** — is there a brand font, or do we adopt Fraunces + Inter?
+2. **Typeface** — is there a brand font, or do we adopt Playfair Display + Inter + Baloo Paaji 2?
 3. **Public site URL / domain** — for `metadataBase` and canonicals. A placeholder is
    acceptable for now.
 
@@ -528,3 +528,21 @@ Content items to confirm from the supplied menu:
     corrected.
 11. Some prices extract with irregular spacing (`£6. 50`). Transcribed as `£6.50`; worth
     a human pass over the rendered menu before launch.
+
+---
+
+## 14. Design & content decisions (visual refresh)
+
+- **Brand from the real shopfront.** The sign reads "ਮੇਲਾ melā — panjabi vegetarian". `siteConfig.nativeName` and `siteConfig.brandSubtitle` drive the `Wordmark` (header, footer, mobile drawer) and metadata.
+- **Fonts.** Playfair Display (headings), Inter (body), Baloo Paaji 2 (Gurmukhi + festive display). Fraunces was dropped: it mis-positions macrons on ā/ī/ū, which appear in most dish names.
+- **Mela decor kit** (`src/components/decor/`): `Bunting`, `Mandala`, `PhulkariBand` (phulkari-style diamond motifs), `PageBanner`. Every inner page uses `PageBanner`, so the theme is applied in one place.
+- **Colour tokens.** Saffron `#B8520B` and rose `#C2364F` were deepened from the original values so white text passes WCAG AA (4.94:1 and 5.34:1). Saffron is 4.35:1 on cream, so small text on cream uses rose instead.
+- **Reservations.** Until a provider is configured, `/reservations` shows a planner (guests, day, Lunch/Afternoon/Evening) that ends in a call-to-book. It does not send or store anything, and it uses sessions instead of exact times because opening hours are unknown. Setting `RESERVATION_PROVIDER=sevenrooms` with a booking/embed URL swaps in the provider's own widget.
+- **Gallery.** Curated in `src/data/gallery.ts` (32 of the 85 photos, with duplicates removed). Photos showing identifiable guests (e.g. mela-46, 54, 57, 59–66, 73) are deliberately **not published** until the client confirms consent under UK GDPR.
+- **Story copy** in `siteConfig.story` is a draft based on the menu and the meaning of "melā". It needs client sign-off.
+- **JSON-LD.** A `Restaurant` schema is rendered from `siteConfig`. Unknown fields (address, hours, email) are omitted, never invented.
+
+### Additional open questions
+12. Consent to publish photos showing customers and staff.
+13. Approval of the draft story copy.
+14. Opening hours (needed before the reservation planner can offer exact times).

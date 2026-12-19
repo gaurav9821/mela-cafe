@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { PhulkariBand } from "@/components/decor/PhulkariBand";
+import { Mandala } from "@/components/decor/Mandala";
+import { Wordmark } from "./Wordmark";
 import { siteConfig } from "@/config/site";
 import { mainNav, footerLegalNav, reservationCta } from "@/config/navigation";
 
@@ -8,15 +11,15 @@ export function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="bg-forest text-cream border-t border-forest-light">
-      <Container className="py-16">
+    <footer className="relative overflow-hidden bg-forest text-cream">
+      <PhulkariBand />
+      <Mandala className="-right-28 top-10 h-96 w-96 text-marigold/10" duration={90} />
+      <Container className="relative py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand Column */}
           <div className="space-y-4">
-            <Link href="/" className="inline-block">
-              <span className="font-serif text-3xl text-cream tracking-tight">
-                {siteConfig.name}
-              </span>
+            <Link href="/" aria-label={`${siteConfig.name} home`} className="inline-block">
+              <Wordmark theme="dark" />
             </Link>
             <p className="text-sm text-cream/80 leading-relaxed">
               {siteConfig.tagline}
@@ -28,7 +31,7 @@ export function Footer() {
 
           {/* Navigation Column */}
           <div>
-            <h3 className="font-serif text-lg text-gold mb-4">Explore</h3>
+            <h3 className="font-serif text-lg text-marigold mb-4">Explore</h3>
             <ul className="space-y-2.5 text-sm">
               {mainNav.map((item) => (
                 <li key={item.href}>
@@ -53,7 +56,7 @@ export function Footer() {
 
           {/* Contact Column */}
           <div>
-            <h3 className="font-serif text-lg text-gold mb-4">Contact</h3>
+            <h3 className="font-serif text-lg text-marigold mb-4">Contact</h3>
             <ul className="space-y-3 text-sm text-cream/85">
               {siteConfig.phone && (
                 <li>
@@ -98,7 +101,7 @@ export function Footer() {
 
           {/* Opening Hours Column */}
           <div>
-            <h3 className="font-serif text-lg text-gold mb-4">Opening Hours</h3>
+            <h3 className="font-serif text-lg text-marigold mb-4">Opening Hours</h3>
             {siteConfig.openingHours && siteConfig.openingHours.length > 0 ? (
               <ul className="space-y-2 text-sm text-cream/85">
                 {siteConfig.openingHours.map((item) => (

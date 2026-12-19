@@ -1,89 +1,69 @@
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { StaggerGroup, StaggerItem } from "@/components/motion/StaggerGroup";
+import { menuCategories } from "@/data/menu";
 import { formatPrice } from "@/lib/format";
+import { cn } from "@/lib/cn";
 
-const popularHighlights = [
-  {
-    name: "Melā Special Combo Deal",
-    description: "Rice, dāl, sabjī, raitā, and salad (choose aloo gobhī, mix veg, or chole).",
-    pricePence: 1000,
-    tag: "House Favourite",
-  },
-  {
-    name: "Samosā Chaat",
-    description:
-      "Smashed samosa with warm chickpea sabjī in a gravy, yoghurt, coriander, red onion, imlī & mint sauces.",
-    pricePence: 750,
-    tag: "Street Classic",
-  },
-  {
-    name: "Makkī dī Rotī & Saag",
-    description:
-      "Cornflour roti and greens — optional achaar (pickle), ginger, green chilli, butter.",
-    pricePence: 1200,
-    tag: "Panjabi Heritage",
-  },
-  {
-    name: "Panīr Tikkā Sizzler",
-    description:
-      "Fresh pressed Panjābī cheese, bell pepper and red onions marinated in spices, then grilled.",
-    pricePence: 800,
-    tag: "From the Grill",
-  },
-  {
-    name: "Masālā Tea",
-    description: "Traditional spiced Indian chai brewed fresh with milk.",
-    pricePence: 200,
-    tag: "Café Staple",
-  },
-  {
-    name: "Mango Lassī",
-    description: "Chilled, creamy mango yoghurt drink.",
-    pricePence: 450,
-    tag: "Refreshing",
-  },
-];
+const priceColors = ["bg-saffron", "bg-rose", "bg-teal", "bg-plum", "bg-marigold text-charcoal", "bg-forest"];
+
+const highlights = menuCategories.flatMap((cat) =>
+  cat.items.filter((item) => item.isHighlight && item.image).map((item) => ({ ...item, category: cat.name }))
+);
 
 export function PopularItems() {
   return (
-    <section className="py-20 sm:py-24 bg-cream">
+    <section className="bg-cream-light py-20 sm:py-28">
       <Container>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
-            eyebrow="From the Kitchen"
-            title="Popular Highlights"
-            description="A taste of our most-loved dishes, snacks, and refreshments."
+            eyebrow="From our kitchen"
+            title="Guest favourites"
+            description="A few of the plates and glasses you'll see on almost every table."
           />
-          <Button href="/menu" variant="secondary" size="sm">
-            Explore Full Menu
+          <Button href="/menu" variant="secondary" size="sm" className="rounded-full">
+            See the full menu
           </Button>
         </div>
 
-        <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {popularHighlights.map((item) => (
-            <StaggerItem key={item.name}>
-              <div className="h-full bg-white p-6 rounded-sm border border-cream-dark hover:border-gold/70 transition-colors flex flex-col justify-between gap-4">
-                <div>
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <span className="text-[11px] uppercase tracking-[0.18em] text-gold-dark font-medium">
-                        {item.tag}
-                      </span>
-                      <h3 className="font-serif text-xl sm:text-2xl text-forest mt-1">
-                        {item.name}
-                      </h3>
-                    </div>
-                    <span className="font-serif text-xl text-forest shrink-0">
-                      {formatPrice(item.pricePence)}
+        <StaggerGroup className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {highlights.map((item, i) => (
+            <StaggerItem key={item.id}>
+              <article className="group h-full overflow-hidden rounded-3xl bg-white shadow-md ring-1 ring-cream-dark transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  {item.image && (
+                    <Image
+                      src={item.image.src}
+                      alt={item.image.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                  )}
+                  <span
+                    className={cn(
+                      "absolute right-4 top-4 rotate-3 rounded-full px-4 py-1.5 font-serif text-lg text-white shadow-lg",
+                      priceColors[i % priceColors.length]
+                    )}
+                  >
+                    {formatPrice(item.pricePence)}
+                  </span>
+                  {item.veganOption && (
+                    <span className="absolute left-4 top-4 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-teal">
+                      Vegan option
                     </span>
-                  </div>
-                  <p className="mt-2.5 text-sm text-charcoal-muted leading-relaxed">
-                    {item.description}
-                  </p>
+                  )}
                 </div>
-              </div>
+                <div className="p-6">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-saffron">{item.category}</p>
+                  <h3 className="mt-1 font-serif text-2xl font-medium text-forest">{item.name}</h3>
+                  {item.description && (
+                    <p className="mt-2 text-sm leading-relaxed text-charcoal-muted">{item.description}</p>
+                  )}
+                </div>
+              </article>
             </StaggerItem>
           ))}
         </StaggerGroup>

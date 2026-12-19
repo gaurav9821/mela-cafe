@@ -1,42 +1,40 @@
-import { Phone } from "lucide-react";
+import { CalendarHeart, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
+import { Bunting } from "@/components/decor/Bunting";
+import { Mandala } from "@/components/decor/Mandala";
 import { siteConfig } from "@/config/site";
 
 export function ReservationCTA() {
   return (
-    <section className="py-20 sm:py-24 bg-forest text-cream relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent"
-      />
-      <Container>
-        <Reveal className="max-w-3xl mx-auto text-center space-y-6">
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-gold">
-            Table Reservations
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight">
-            Pull up a chair at Mela.
+    <section className="relative overflow-hidden bg-gradient-to-br from-rose via-plum to-forest pt-28 pb-20 text-cream sm:pb-28">
+      <Bunting count={18} />
+      <Mandala className="-left-20 -bottom-20 h-80 w-80 text-marigold/25" />
+      <Mandala className="-right-16 top-10 h-64 w-64 text-cream/15" petals={8} reverse duration={60} />
+      <Container className="relative">
+        <Reveal direction="scale" className="mx-auto max-w-3xl space-y-6 text-center">
+          <p className="font-display text-sm uppercase tracking-[0.3em] text-marigold">Table reservations</p>
+          <h2 className="font-serif text-4xl font-normal leading-tight sm:text-5xl lg:text-6xl">
+            Pull up a chair at the <span className="text-marigold">melā</span>.
           </h2>
-          <p className="text-base sm:text-lg text-cream/80 leading-relaxed">
-            Whether it&apos;s a relaxed afternoon chai, a family dinner, or a weekend
-            catch-up over chaat, we&apos;d love to welcome you.
+          <p className="text-base leading-relaxed text-cream/85 sm:text-lg">
+            An afternoon chai, a family dinner or a weekend catch-up over chaat — we&apos;d love to welcome you.
           </p>
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
-            <Button href="/reservations" variant="primary" size="lg">
-              Reserve a Table
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <Button href="/reservations" variant="primary" size="lg" className="rounded-full bg-marigold hover:bg-gold-light">
+              <CalendarHeart className="h-4 w-4" aria-hidden="true" />
+              Reserve a table
             </Button>
             {siteConfig.phone && (
               <Button
                 href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
-                external
                 variant="outline"
                 size="lg"
-                className="border-cream/50 text-cream hover:bg-cream hover:text-forest hover:border-cream"
+                className="rounded-full border-cream/60 text-cream hover:border-cream hover:bg-cream hover:text-forest"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
-                <span>Call {siteConfig.phone}</span>
+                {siteConfig.phone}
               </Button>
             )}
           </div>

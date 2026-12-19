@@ -1,63 +1,73 @@
+"use client";
+
+import { useCallback } from "react";
 import Image from "next/image";
+import useEmblaCarousel from "embla-carousel-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
+import { galleryItems } from "@/data/gallery";
 
-const previewImages = [
-  {
-    src: "/images/cafe/mela-01.jpeg",
-    alt: "Freshly garnished chaat with pomegranate",
-    span: "md:col-span-2 md:row-span-2",
-  },
-  {
-    src: "/images/cafe/mela-10.jpeg",
-    alt: "Handmade besan barfi",
-    span: "md:col-span-1",
-  },
-  {
-    src: "/images/cafe/mela-25.jpeg",
-    alt: "Warm evening café lights",
-    span: "md:col-span-1",
-  },
-  {
-    src: "/images/cafe/mela-50.jpeg",
-    alt: "Almond barfi squares",
-    span: "md:col-span-2",
-  },
-];
+const previewImages = galleryItems.slice(0, 10);
 
 export function GalleryPreview() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" });
+
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+
   return (
-    <section className="py-20 sm:py-24 bg-cream-light border-t border-cream-dark">
+    <section className="bg-cream py-20 sm:py-28 mela-dots">
       <Container>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <SectionHeading
             eyebrow="Inside Mela"
             title="A glimpse of the café"
-            description="Plates, sweets, and corners of Mela — photographed as they are served."
+            description="Plates, sweets, and corners of Mela — swipe or browse our gallery."
           />
-          <Button href="/gallery" variant="outline" size="sm">
-            View Gallery
-          </Button>
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={scrollPrev}
+              aria-label="Previous photo"
+              className="grid h-11 w-11 place-items-center rounded-full bg-forest text-cream shadow-md transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+            >
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={scrollNext}
+              aria-label="Next photo"
+              className="grid h-11 w-11 place-items-center rounded-full bg-forest text-cream shadow-md transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron"
+            >
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <Button href="/gallery" variant="outline" size="sm">
+              View All
+            </Button>
+          </div>
         </div>
 
-        <Reveal>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[220px]">
-            {previewImages.map((img) => (
-              <div
-                key={img.src}
-                className={`group relative rounded-sm overflow-hidden border border-cream-dark bg-forest/5 ${img.span}`}
-              >
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-            ))}
+        <Reveal direction="scale">
+          <div className="overflow-hidden" ref={emblaRef}>
+            <div className="flex gap-6 py-4">
+              {previewImages.map((img, i) => (
+                <div
+                  key={img.src}
+                  className={`group relative aspect-[4/5] flex-[0_0_75%] overflow-hidden rounded-3xl border-4 border-white shadow-lg sm:flex-[0_0_45%] lg:flex-[0_0_30%] ${i % 2 ? "rotate-1" : "-rotate-1"}`}
+                >
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    fill
+                    sizes="(max-width: 640px) 75vw, (max-width: 1024px) 45vw, 30vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </Reveal>
       </Container>

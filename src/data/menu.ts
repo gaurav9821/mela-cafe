@@ -27,7 +27,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Panjābī Samosā",
         description: "Samosā served with both imlī and mint yoghurt sauces.",
         pricePence: 200,
-        allergens: ["wheat", "soya", "dairy"],
+        allergens: ["wheat", "soya"],
         veganOption: false,
       },
       {
@@ -38,7 +38,6 @@ export const menuCategories: MenuCategory[] = [
         pricePence: 750,
         allergens: ["wheat", "soya"],
         veganOption: false,
-        isHighlight: true,
       },
       {
         id: "dahi-vada-chaat",
@@ -65,6 +64,8 @@ export const menuCategories: MenuCategory[] = [
         pricePence: 650,
         allergens: ["wheat", "dairy"],
         veganOption: false,
+        isHighlight: true,
+        image: { src: "/images/cafe/mela-01.jpeg", alt: "Paparī chaat with yoghurt, chutneys and pomegranate" },
       },
       {
         id: "spring-roll",
@@ -123,7 +124,6 @@ export const menuCategories: MenuCategory[] = [
         pricePence: 800,
         allergens: ["dairy"],
         veganOption: false,
-        isHighlight: true,
       },
     ],
   },
@@ -140,7 +140,6 @@ export const menuCategories: MenuCategory[] = [
         pricePence: 1000,
         allergens: ["dairy"],
         veganOption: true,
-        isHighlight: true,
       },
       {
         id: "makki-di-roti-saag",
@@ -151,6 +150,7 @@ export const menuCategories: MenuCategory[] = [
         allergens: ["mustard"],
         veganOption: true,
         isHighlight: true,
+        image: { src: "/images/cafe/mela-56.jpeg", alt: "Makkī dī rotī with a bowl of saag topped with butter, ginger and green chilli" },
       },
       {
         id: "chole-bhature",
@@ -159,6 +159,8 @@ export const menuCategories: MenuCategory[] = [
         pricePence: 800,
         allergens: ["wheat", "dairy"],
         veganOption: false,
+        isHighlight: true,
+        image: { src: "/images/cafe/mela-67.jpeg", alt: "Chole with two bhature and a side salad" },
       },
       {
         id: "chole-puri",
@@ -247,6 +249,8 @@ export const menuCategories: MenuCategory[] = [
         pricePence: 350,
         allergens: ["wheat", "dairy"],
         veganOption: false,
+        isHighlight: true,
+        image: { src: "/images/cafe/mela-02.jpeg", alt: "Aloo paranthā with a knob of butter and pickle" },
       },
       {
         id: "gobhi-muli-parantha",
@@ -356,7 +360,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Jalebī (Dairy free), Laddū (boondī or mottīchūr), Perde",
         description: "Mithāī single serving.",
         pricePence: 100,
-        allergens: ["dairy", "nuts", "soya"],
+        allergens: [],
         veganOption: false,
       },
       {
@@ -364,7 +368,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Besan Laddū, Besan, Gulāb Jāmun (classic or coconut), Almond Barfī, Gajrelā",
         description: "Mithāī single serving.",
         pricePence: 150,
-        allergens: ["dairy", "nuts", "soya"],
+        allergens: [],
         veganOption: false,
       },
       {
@@ -372,7 +376,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Khoa, Chocolate, Gulāb Jāmun (stuffed), Rasgulā, Milk Cake",
         description: "Mithāī single serving.",
         pricePence: 200,
-        allergens: ["dairy", "nuts", "soya"],
+        allergens: [],
         veganOption: false,
       },
       {
@@ -380,7 +384,7 @@ export const menuCategories: MenuCategory[] = [
         name: "Gajrela + 1 Scoop Ice Cream",
         description: null,
         pricePence: 250,
-        allergens: ["dairy", "nuts", "soya"],
+        allergens: [],
         veganOption: false,
       },
       {
@@ -414,6 +418,8 @@ export const menuCategories: MenuCategory[] = [
         pricePence: 650,
         allergens: ["dairy"],
         veganOption: false,
+        isHighlight: true,
+        image: { src: "/images/cafe/mela-74.jpeg", alt: "Faludā ice cream sundae in a tall glass" },
       },
     ],
   },
@@ -445,7 +451,6 @@ export const menuCategories: MenuCategory[] = [
         pricePence: 450,
         allergens: ["dairy"],
         veganOption: false,
-        isHighlight: true,
       },
       {
         id: "still-water",
@@ -511,6 +516,7 @@ export const menuCategories: MenuCategory[] = [
         allergens: ["dairy"],
         veganOption: false,
         isHighlight: true,
+        image: { src: "/images/cafe/mela-19.jpeg", alt: "Cups of masālā tea, latte and hot chocolate" },
       },
       {
         id: "english-tea",

@@ -1,25 +1,47 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
-import type { GalleryItem } from "@/types/gallery";
+import { X, ChevronLeft, ChevronRight, Expand } from "lucide-react";
+import type { GalleryCategory, GalleryItem } from "@/types/gallery";
+import { cn } from "@/lib/cn";
 
-export function GalleryGrid({ items }: { items: GalleryItem[] }) {
+const frameColors = ["ring-saffron", "ring-teal", "ring-rose", "ring-plum", "ring-marigold"];
+const subscribe = () => () => {};
+
+interface GalleryGridProps {
+  items: GalleryItem[];
+  categories: { id: GalleryCategory; label: string }[];
+}
+
+export function GalleryGrid({ items, categories }: GalleryGridProps) {
+  const [filter, setFilter] = useState<GalleryCategory | "all">("all");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  const isClient = useSyncExternalStore(subscribe, () => true, () => false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  const visible = filter === "all" ? items : items.filter((i) => i.category === filter);
 
   const close = useCallback(() => setSelectedIndex(null), []);
-  const prev = useCallback(() => {
-    setSelectedIndex((i) => (i === null ? null : (i - 1 + items.length) % items.length));
-  }, [items.length]);
-  const next = useCallback(() => {
-    setSelectedIndex((i) => (i === null ? null : (i + 1) % items.length));
-  }, [items.length]);
+  const prev = useCallback(
+    () => setSelectedIndex((i) => (i === null ? null : (i - 1 + visible.length) % visible.length)),
+    [visible.length]
+  );
+  const next = useCallback(
+    () => setSelectedIndex((i) => (i === null ? null : (i + 1) % visible.length)),
+    [visible.length]
+  );
+
+  const isOpen = selectedIndex !== null;
 
   useEffect(() => {
-    if (selectedIndex === null) return;
+    if (!isOpen) return;
+    const trigger = lastTriggerRef.current;
+    closeRef.current?.focus();
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
       if (e.key === "ArrowLeft") prev();
@@ -30,99 +52,153 @@ export function GalleryGrid({ items }: { items: GalleryItem[] }) {
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
+      trigger?.focus();
     };
-  }, [selectedIndex, close, prev, next]);
+  }, [isOpen, close, prev, next]);
 
-  const activeItem = selectedIndex !== null ? items[selectedIndex] : null;
+  const activeItem = selectedIndex !== null ? visible[selectedIndex] : null;
+  const filters = [{ id: "all" as const, label: "Everything" }, ...categories];
 
   return (
     <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {items.map((item, idx) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setSelectedIndex(idx)}
-            className="group relative aspect-[4/3] rounded-sm overflow-hidden border border-cream-dark bg-forest/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest"
-          >
-            {item.src && (
-              <Image
-                src={item.src}
-                alt={item.alt}
-                fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            )}
-          </button>
-        ))}
+      <div role="group" aria-label="Filter photos" className="mb-10 flex flex-wrap justify-center gap-2">
+        {filters.map((f) => {
+          const isSelected = filter === f.id;
+          return (
+            <button
+              key={f.id}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => setFilter(f.id)}
+              className={cn(
+                "relative isolate rounded-full px-5 py-2 text-sm font-semibold uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron",
+                isSelected ? "text-white" : "bg-white text-charcoal ring-1 ring-cream-dark hover:text-forest"
+              )}
+            >
+              {isSelected && (
+                <motion.span
+                  layoutId="gallery-filter-pill"
+                  transition={shouldReduceMotion ? { duration: 0 } : { type: "spring", stiffness: 400, damping: 32 }}
+                  className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-saffron to-rose shadow-md"
+                />
+              )}
+              {f.label}
+            </button>
+          );
+        })}
       </div>
 
-      <AnimatePresence>
-        {activeItem && activeItem.src && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-label={activeItem.alt}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
-            onClick={close}
-            className="fixed inset-0 z-50 bg-charcoal/90 backdrop-blur-xs flex items-center justify-center p-4 sm:p-8"
-          >
-            <button
-              type="button"
-              onClick={close}
-              aria-label="Close lightbox"
-              className="absolute top-4 right-4 p-2 text-cream hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm"
-            >
-              <X className="h-7 w-7" aria-hidden="true" />
-            </button>
-
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                prev();
-              }}
-              aria-label="Previous image"
-              className="absolute left-3 sm:left-6 p-2 text-cream hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm"
-            >
-              <ChevronLeft className="h-8 w-8" aria-hidden="true" />
-            </button>
-
-            <motion.div
-              key={activeItem.id}
-              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.96 }}
+      <motion.ul layout={!shouldReduceMotion} className="columns-1 gap-5 sm:columns-2 lg:columns-3 [&>li]:mb-5">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {visible.map((item, idx) => (
+            <motion.li
+              key={item.id}
+              layout={!shouldReduceMotion}
+              initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl aspect-[4/3] rounded-sm overflow-hidden shadow-2xl"
+              exit={shouldReduceMotion ? undefined : { opacity: 0, scale: 0.92 }}
+              transition={{ duration: 0.3 }}
+              className="break-inside-avoid"
             >
-              <Image
-                src={activeItem.src}
-                alt={activeItem.alt}
-                fill
-                sizes="90vw"
-                className="object-contain"
-              />
-            </motion.div>
+              <button
+                type="button"
+                onClick={(e) => {
+                  lastTriggerRef.current = e.currentTarget;
+                  setSelectedIndex(idx);
+                }}
+                aria-label={`View larger: ${item.alt}`}
+                className={cn(
+                  "group relative block w-full overflow-hidden rounded-3xl bg-white p-2 shadow-md ring-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-8",
+                  frameColors[idx % frameColors.length],
+                  idx % 3 === 1 ? "rotate-1" : idx % 3 === 2 ? "-rotate-1" : ""
+                )}
+              >
+                <span className={cn("relative block overflow-hidden rounded-2xl", idx % 4 === 0 ? "aspect-[4/5]" : "aspect-[4/3]")}>
+                  <Image
+                    src={item.src}
+                    alt={item.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-charcoal/80 to-transparent p-4 pt-12 text-left text-sm text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <span>{item.alt}</span>
+                    <Expand className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </span>
+                </span>
+              </button>
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </motion.ul>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                next();
-              }}
-              aria-label="Next image"
-              className="absolute right-3 sm:right-6 p-2 text-cream hover:text-gold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm"
-            >
-              <ChevronRight className="h-8 w-8" aria-hidden="true" />
-            </button>
-          </motion.div>
+      {isClient &&
+        createPortal(
+          <AnimatePresence>
+            {activeItem && (
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-label={activeItem.alt}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
+                onClick={close}
+                className="fixed inset-0 z-[80] flex flex-col items-center justify-center bg-forest-dark/95 p-4 backdrop-blur-sm sm:p-10"
+              >
+                <button
+                  ref={closeRef}
+                  type="button"
+                  onClick={close}
+                  aria-label="Close"
+                  className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-cream/10 text-cream hover:bg-cream/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold"
+                >
+                  <X className="h-6 w-6" aria-hidden="true" />
+                </button>
+
+                <motion.figure
+                  key={activeItem.id}
+                  initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.25 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="flex w-full max-w-5xl flex-col items-center"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl ring-4 ring-marigold">
+                    <Image src={activeItem.src} alt={activeItem.alt} fill sizes="90vw" className="object-contain" />
+                  </div>
+                  <figcaption className="mt-4 text-center text-cream">
+                    {activeItem.alt}
+                    <span className="ml-3 text-sm text-marigold">
+                      {(selectedIndex ?? 0) + 1} / {visible.length}
+                    </span>
+                  </figcaption>
+                </motion.figure>
+
+                {(["prev", "next"] as const).map((dir) => (
+                  <button
+                    key={dir}
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (dir === "prev") prev();
+                      else next();
+                    }}
+                    aria-label={dir === "prev" ? "Previous photo" : "Next photo"}
+                    className={cn(
+                      "absolute top-1/2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-saffron text-white shadow-lg transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold",
+                      dir === "prev" ? "left-3 sm:left-6" : "right-3 sm:right-6"
+                    )}
+                  >
+                    {dir === "prev" ? <ChevronLeft className="h-6 w-6" aria-hidden="true" /> : <ChevronRight className="h-6 w-6" aria-hidden="true" />}
+                  </button>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   );
 }
