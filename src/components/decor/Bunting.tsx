@@ -21,7 +21,7 @@ export function Bunting({ count = 16, className }: { count?: number; className?:
       </svg>
       <div className="flex justify-around">
         {Array.from({ length: count }).map((_, i) => {
-          const sag = Math.sin((i / (count - 1)) * Math.PI) * 14;
+          const sag = Math.round(Math.sin((i / (count - 1)) * Math.PI) * 14);
           return (
             <motion.svg
               key={i}
