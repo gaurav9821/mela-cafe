@@ -7,7 +7,6 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/motion/Reveal";
 import { galleryItems } from "@/data/gallery";
 
 const previewImages = galleryItems.slice(0, 10);
@@ -50,26 +49,24 @@ export function GalleryPreview() {
           </div>
         </div>
 
-        <Reveal direction="scale">
-          <div className="overflow-hidden" ref={emblaRef}>
-            <div className="flex gap-6 py-4">
-              {previewImages.map((img, i) => (
-                <div
-                  key={img.src}
-                  className={`group relative aspect-[4/3] flex-[0_0_80%] overflow-hidden rounded-3xl border-4 border-white shadow-lg sm:flex-[0_0_46%] lg:flex-[0_0_32%] ${i % 2 ? "rotate-1" : "-rotate-1"}`}
-                >
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    sizes="(max-width: 640px) 75vw, (max-width: 1024px) 45vw, 30vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </div>
-              ))}
-            </div>
+        <div className="overflow-hidden" ref={emblaRef}>
+          <div className="flex gap-6 py-4">
+            {previewImages.map((img, i) => (
+              <div
+                key={img.src}
+                className={`group relative aspect-[4/3] w-[80%] shrink-0 overflow-hidden rounded-3xl border-4 border-white shadow-lg sm:w-[46%] lg:w-[32%] ${i % 2 ? "rotate-1" : "-rotate-1"}`}
+              >
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="(max-width: 640px) 80vw, (max-width: 1024px) 46vw, 32vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+            ))}
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );
