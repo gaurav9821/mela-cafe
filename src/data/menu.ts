@@ -419,7 +419,7 @@ export const menuCategories: MenuCategory[] = [
         allergens: ["dairy"],
         veganOption: false,
         isHighlight: true,
-        image: { src: "/images/cafe/mela-74.jpeg", alt: "Faludā ice cream sundae in a tall glass" },
+        image: { src: "/images/cafe/faluda-wide.jpg", alt: "Faludā ice cream sundae in a tall glass" },
       },
     ],
   },
