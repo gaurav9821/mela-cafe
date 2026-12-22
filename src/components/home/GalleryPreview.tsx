@@ -7,9 +7,14 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
-import { galleryItems } from "@/data/gallery";
 
-const previewImages = galleryItems.slice(0, 10);
+const previewImages = Array.from({ length: 15 }, (_, i) => {
+  const num = String(i + 1).padStart(2, "0");
+  return {
+    src: `/images/cafe/glimpse-${num}.jpg`,
+    alt: `Mela Café — glimpse ${i + 1}`,
+  };
+});
 
 export function GalleryPreview() {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" });
