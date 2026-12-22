@@ -11,6 +11,8 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/cn";
 
 interface ReservationRequestFormProps {
+  bookingType: "table" | "party";
+  eventType?: string;
   guests: number;
   date: string;
   dateLabel: string;
@@ -23,7 +25,15 @@ const initialState: ReservationActionState = { status: "idle" };
 const inputClass =
   "w-full rounded-2xl border-0 bg-white px-4 py-3 text-charcoal shadow-sm ring-1 ring-cream-dark placeholder:text-charcoal-muted/60 focus:outline-none focus:ring-2 focus:ring-saffron aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-rose";
 
-export function ReservationRequestForm({ guests, date, dateLabel, session, startedAt }: ReservationRequestFormProps) {
+export function ReservationRequestForm({
+  bookingType,
+  eventType,
+  guests,
+  date,
+  dateLabel,
+  session,
+  startedAt,
+}: ReservationRequestFormProps) {
   const [state, formAction, isPending] = useActionState(submitReservation, initialState);
   const shouldReduceMotion = useReducedMotion();
   const statusRef = useRef<HTMLDivElement>(null);
@@ -88,6 +98,8 @@ export function ReservationRequestForm({ guests, date, dateLabel, session, start
         {guests} {guests === 1 ? "guest" : "guests"} · {dateLabel} · {session}
       </h3>
 
+      <input type="hidden" name="bookingType" value={bookingType} />
+      <input type="hidden" name="eventType" value={eventType ?? ""} />
       <input type="hidden" name="guests" value={guests} />
       <input type="hidden" name="date" value={date} />
       <input type="hidden" name="session" value={session} />

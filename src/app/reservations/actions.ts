@@ -45,7 +45,10 @@ function formatDate(isoDate: string) {
 
 function buildEmail(r: ReservationRequest) {
   const when = `${formatDate(r.date)} · ${r.session}`;
+  const isParty = r.bookingType === "party";
   const rows: [string, string][] = [
+    ["Type", isParty ? "Party / Bulk Order Enquiry" : "Table Reservation"],
+    ...(isParty && r.eventType ? [["Occasion", r.eventType] as [string, string]] : []),
     ["Name", r.name],
     ["Phone", r.phone],
     ["Email", r.email],
@@ -54,7 +57,8 @@ function buildEmail(r: ReservationRequest) {
     ["Time", r.session],
     ["Notes", r.notes || "—"],
   ];
-  const subject = singleLine(`Table request: ${r.guests} ${r.guests === 1 ? "guest" : "guests"}, ${when} — ${r.name}`);
+  const prefix = isParty ? "Party / Bulk Order" : "Table request";
+  const subject = singleLine(`${prefix}: ${r.guests} ${r.guests === 1 ? "guest" : "guests"}, ${when} — ${r.name}`);
   const text = [
     "New table request from the website.",
     "This is a REQUEST — please contact the guest to confirm.",
