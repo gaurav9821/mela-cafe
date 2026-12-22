@@ -19,7 +19,7 @@ export const siteConfig: SiteConfig = {
     postcode: "SL4 3BP",
     country: "United Kingdom",
   },
-  directionsUrl: "https://share.google/d83G6ltYCzK7ihSyx",
+  directionsUrl: "https://maps.app.goo.gl/2zLsgpYFXMpZRpe97",
   openingHours: null,
   socials: [],
   dietaryNote:
