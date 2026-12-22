@@ -56,7 +56,7 @@ export function GalleryPreview() {
               {previewImages.map((img, i) => (
                 <div
                   key={img.src}
-                  className={`group relative aspect-[4/5] flex-[0_0_75%] overflow-hidden rounded-3xl border-4 border-white shadow-lg sm:flex-[0_0_45%] lg:flex-[0_0_30%] ${i % 2 ? "rotate-1" : "-rotate-1"}`}
+                  className={`group relative aspect-[4/3] flex-[0_0_80%] overflow-hidden rounded-3xl border-4 border-white shadow-lg sm:flex-[0_0_46%] lg:flex-[0_0_32%] ${i % 2 ? "rotate-1" : "-rotate-1"}`}
                 >
                   <Image
                     src={img.src}
