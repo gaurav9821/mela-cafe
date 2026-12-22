@@ -113,13 +113,13 @@ export function GalleryGrid({ items, categories }: GalleryGridProps) {
                   idx % 3 === 1 ? "rotate-1" : idx % 3 === 2 ? "-rotate-1" : ""
                 )}
               >
-                <span className={cn("relative block overflow-hidden rounded-2xl", idx % 4 === 0 ? "aspect-[4/5]" : "aspect-[4/3]")}>
+                <span className={cn("relative block overflow-hidden rounded-2xl bg-cream-light", idx % 4 === 0 ? "aspect-[4/5]" : "aspect-[4/3]")}>
                   <Image
                     src={item.src}
                     alt={item.alt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                   <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-charcoal/80 to-transparent p-4 pt-12 text-left text-sm text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                     <span>{item.alt}</span>
