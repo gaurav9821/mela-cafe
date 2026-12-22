@@ -8,13 +8,16 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 
-const previewImages = Array.from({ length: 15 }, (_, i) => {
-  const num = String(i + 1).padStart(2, "0");
-  return {
-    src: `/images/cafe/glimpse-${num}.jpg`,
-    alt: `Mela Café — glimpse ${i + 1}`,
-  };
-});
+const previewImages = [
+  { src: "/images/cafe/glimpse-01.jpg", alt: "Guests dining together at Mela Café" },
+  { src: "/images/cafe/glimpse-07.jpg", alt: "Family celebration at Mela Café" },
+  { src: "/images/cafe/glimpse-09.jpg", alt: "Guests enjoying dessert at Mela Café" },
+  { src: "/images/cafe/glimpse-13.jpg", alt: "Mela Café interior seating" },
+  { src: "/images/cafe/mela-75.jpeg", alt: "Mela shopfront lit up in the evening" },
+  { src: "/images/cafe/mela-79.jpeg", alt: "Inside Mela: tables, pendant lights and sweets counter" },
+  { src: "/images/cafe/mela-81.jpeg", alt: "Hot food counter with curries and toppings" },
+  { src: "/images/cafe/new-33.jpg", alt: "Panīr Tikkā Sizzler" },
+];
 
 export function GalleryPreview() {
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "start" });
