@@ -63,7 +63,7 @@ export function GalleryPreview() {
                     alt={img.alt}
                     fill
                     sizes="(max-width: 640px) 75vw, (max-width: 1024px) 45vw, 30vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
               ))}

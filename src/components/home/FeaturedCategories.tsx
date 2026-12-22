@@ -81,7 +81,7 @@ export function FeaturedCategories() {
                     alt={cat.alt}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
                 </div>
                 <div className="flex items-start justify-between gap-2 px-2 pt-4 pb-2">
