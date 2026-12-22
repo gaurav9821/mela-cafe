@@ -5,6 +5,11 @@ const photo = (n: number, category: GalleryCategory, alt: string): GalleryItem =
   return { id, category, alt, src: `/images/cafe/${id}.jpeg` };
 };
 
+const newPhoto = (n: number, category: GalleryCategory, alt: string): GalleryItem => {
+  const id = `new-${String(n).padStart(2, "0")}`;
+  return { id, category, alt, src: `/images/cafe/${id}.jpg` };
+};
+
 export const galleryCategories: { id: GalleryCategory; label: string }[] = [
   { id: "food", label: "Food" },
   { id: "sweets", label: "Mithāī" },
@@ -13,6 +18,12 @@ export const galleryCategories: { id: GalleryCategory; label: string }[] = [
 ];
 
 export const galleryItems: GalleryItem[] = [
+  newPhoto(33, "food", "Panīr Tikkā Sizzler served sizzling with peppers and red onions"),
+  newPhoto(13, "food", "Melā Special Combo Deal with rice, dāl, sabjī, raitā and salad"),
+  newPhoto(35, "food", "Golden āloo tikkī with green and tamarind chutneys"),
+  newPhoto(15, "food", "Aloo gobhī served with fresh rotī and salad"),
+  newPhoto(3, "sweets", "Mithāī display counter with coconut gulāb jāmun and mawa peda"),
+  newPhoto(36, "food", "Chaat garnished with yoghurt, chutneys and pomegranate"),
   photo(75, "cafe", "Mela shopfront lit up in the evening, with the Panjabi Vegetarian sign"),
   photo(56, "food", "Makkī dī rotī with a bowl of saag"),
   photo(4, "sweets", "A box of assorted mithāī"),
