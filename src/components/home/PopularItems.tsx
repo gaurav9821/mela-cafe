@@ -32,14 +32,14 @@ export function PopularItems() {
           {highlights.map((item, i) => (
             <StaggerItem key={item.id}>
               <article className="group h-full overflow-hidden rounded-3xl bg-white shadow-md ring-1 ring-cream-dark transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
-                <div className="relative aspect-[4/3] overflow-hidden">
+                <div className="relative aspect-[4/3] overflow-hidden bg-cream-light">
                   {item.image && (
                     <Image
                       src={item.image.src}
                       alt={item.image.alt}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   )}
                   <span
