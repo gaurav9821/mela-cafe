@@ -1,58 +1,64 @@
-import { resolveReservationProvider } from "@/lib/reservations";
+import { CalendarHeart, PartyPopper, Phone } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { isEmailConfigured } from "@/lib/email";
-import { ReservationPlanner } from "./ReservationPlanner";
+import { siteConfig } from "@/config/site";
+import { partyEventTypes } from "@/lib/reservations/request";
 
 export function ReservationSection() {
-  const provider = resolveReservationProvider();
-  const mode = provider.mode();
-  const bookingUrl = provider.bookingUrl();
-  const embedUrl = provider.embedUrl();
+  const tel = siteConfig.phone ? `tel:${siteConfig.phone.replace(/\s+/g, "")}` : null;
 
-  if (mode === "embed" && embedUrl) {
-    return (
-      <div className="space-y-4">
-        <div className="bg-white rounded-sm border border-cream-dark overflow-hidden">
-          <iframe
-            src={embedUrl}
-            title={`Book a table at Mela via ${provider.displayName}`}
-            className="w-full min-h-[600px] border-0"
-            loading="lazy"
-          />
-        </div>
-        {bookingUrl && (
-          <p className="text-xs text-charcoal-muted">
-            Having trouble with the booking widget?{" "}
-            <a
-              href={bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-forest underline"
-            >
-              Open {provider.displayName} in a new tab
-            </a>
-            .
-          </p>
-        )}
-      </div>
-    );
-  }
-
-  if (mode === "link" && bookingUrl) {
-    return (
-      <div className="bg-white p-8 sm:p-12 rounded-sm border border-cream-dark max-w-2xl space-y-6">
-        <h2 className="font-serif text-2xl sm:text-3xl text-forest">
-          Book via {provider.displayName}
-        </h2>
-        <p className="text-base text-charcoal-muted leading-relaxed">
-          Reserve your table online through {provider.displayName}.
+  return (
+    <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
+      <div className="flex flex-col rounded-3xl bg-white p-8 shadow-xl ring-1 ring-cream-dark sm:p-10">
+        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-cream text-forest">
+          <CalendarHeart className="h-6 w-6" aria-hidden="true" />
+        </span>
+        <h2 className="mt-5 font-serif text-3xl text-forest">Table Reservation</h2>
+        <p className="mt-2 text-base text-charcoal-muted">
+          For 1–20 guests · chai, snacks or dining.
         </p>
-        <Button href={bookingUrl} external variant="primary" size="lg">
-          Book on {provider.displayName}
-        </Button>
+        <p className="mt-4 text-sm text-charcoal-muted">
+          We take table bookings by phone. Call us and we&apos;ll confirm availability for your preferred day and time.
+        </p>
+        <div className="mt-auto pt-8">
+          {tel && (
+            <Button href={tel} variant="primary" size="lg" className="shrink-0 whitespace-nowrap rounded-full bg-marigold hover:bg-gold-light">
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              Call {siteConfig.phone}
+            </Button>
+          )}
+        </div>
       </div>
-    );
-  }
 
-  return <ReservationPlanner emailEnabled={isEmailConfigured()} />;
+      <div className="flex flex-col rounded-3xl bg-white p-8 shadow-xl ring-1 ring-cream-dark sm:p-10">
+        <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-cream text-plum">
+          <PartyPopper className="h-6 w-6" aria-hidden="true" />
+        </span>
+        <h2 className="mt-5 font-serif text-3xl text-forest">Parties &amp; Bulk Orders</h2>
+        <p className="mt-2 text-base text-charcoal-muted">
+          Group celebrations, mithāī trays &amp; samosa/chaat orders.
+        </p>
+        <ul className="mt-5 flex flex-wrap gap-2.5">
+          {partyEventTypes.map((type) => (
+            <li
+              key={type}
+              className="rounded-full bg-cream px-4 py-2 text-sm font-medium text-forest ring-1 ring-cream-dark"
+            >
+              {type}
+            </li>
+          ))}
+        </ul>
+        <div className="mt-auto pt-8">
+          {tel && (
+            <Button href={tel} variant="primary" size="lg" className="shrink-0 whitespace-nowrap rounded-full bg-marigold hover:bg-gold-light">
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              Call {siteConfig.phone}
+            </Button>
+          )}
+          <p className="mt-3 text-sm text-charcoal-muted">
+            We take party and bulk order enquiries by phone.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
 }

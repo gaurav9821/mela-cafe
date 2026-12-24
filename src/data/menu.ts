@@ -9,7 +9,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "mela-samosa",
         name: "Melā Samosā",
-        description: null,
+        description: "Crisp, golden pastry filled with spiced potato and peas.",
         pricePence: 75,
         allergens: ["wheat"],
         veganOption: true,
@@ -17,7 +17,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "classic-samosa",
         name: "Classic Samosā",
-        description: null,
+        description: "Our classic samosā — flaky pastry with a spiced potato and pea filling.",
         pricePence: 100,
         allergens: ["wheat"],
         veganOption: true,
@@ -51,7 +51,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "gol-gappe",
         name: "Gol Gappe (6 pieces)",
-        description: null,
+        description: "Crisp, hollow purīs served with spiced tangy water and sweet imlī chutney.",
         pricePence: 500,
         allergens: ["wheat"],
         veganOption: true,
@@ -70,7 +70,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "spring-roll",
         name: "Spring Roll",
-        description: null,
+        description: "Crisp pastry rolls filled with a savoury vegetable filling.",
         pricePence: 120,
         allergens: ["wheat", "soya"],
         veganOption: true,
@@ -95,7 +95,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "bread-pakora",
         name: "Bread Pakorā",
-        description: null,
+        description: "Bread slices coated in a spiced besan batter and fried until golden.",
         pricePence: 120,
         allergens: [],
         veganOption: true,
@@ -103,7 +103,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "panir-pakore",
         name: "Panīr Pakore (4 pieces)",
-        description: null,
+        description: "Four pieces of panīr in a spiced besan batter, fried until golden.",
         pricePence: 600,
         allergens: ["dairy"],
         veganOption: true,
@@ -182,7 +182,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "dal-makhni",
         name: "Dāl Makhnī",
-        description: null,
+        description: "Black lentils slow-cooked until tender and finished with butter for a rich, creamy finish.",
         pricePence: 800,
         allergens: ["dairy"],
         veganOption: false,
@@ -237,7 +237,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "plain-parantha",
         name: "Plain Paranthā",
-        description: null,
+        description: "A layered, flaky flatbread cooked until golden.",
         pricePence: 250,
         allergens: ["wheat"],
         veganOption: false,
@@ -295,7 +295,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "salad",
         name: "Salad",
-        description: null,
+        description: "A crisp side salad of fresh salad leaves, cucumber, tomato and red onion.",
         pricePence: 300,
         allergens: [],
         veganOption: true,
@@ -319,7 +319,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "plain-rice",
         name: "Plain Rice",
-        description: null,
+        description: "Steamed long-grain rice.",
         pricePence: 250,
         allergens: [],
         veganOption: true,
@@ -327,7 +327,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "pilau-rice",
         name: "Pilau Rice",
-        description: null,
+        description: "Fragrant rice cooked with cumin and whole spices.",
         pricePence: 450,
         allergens: [],
         veganOption: true,
@@ -335,7 +335,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "chips",
         name: "Chips",
-        description: null,
+        description: "Golden, crisp chips.",
         pricePence: 200,
         allergens: [],
         veganOption: true,
@@ -343,7 +343,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "mogo-chips",
         name: "Mogo Chips",
-        description: null,
+        description: "Crisp cassava chips, a favourite Panjabi street snack.",
         pricePence: 500,
         allergens: [],
         veganOption: true,
@@ -382,7 +382,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "gajrela-ice-cream",
         name: "Gajrela + 1 Scoop Ice Cream",
-        description: null,
+        description: "Warm, spiced carrot gajrelā served with a scoop of ice cream.",
         pricePence: 250,
         allergens: [],
         veganOption: false,
@@ -390,7 +390,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "kulfi-malai-mango",
         name: "Kulfi Malāī / Mango",
-        description: null,
+        description: "Dense, slow-churned kulfi in creamy malāī or sweet mango flavour.",
         pricePence: 200,
         allergens: ["dairy"],
         veganOption: false,
@@ -398,7 +398,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "kulfi-pistachio",
         name: "Kulfi Pistachio",
-        description: null,
+        description: "Creamy kulfi studded with pistachios.",
         pricePence: 200,
         allergens: ["nuts", "dairy"],
         veganOption: false,
@@ -431,7 +431,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "sweet-lassi",
         name: "Sweet Lassī",
-        description: null,
+        description: "A chilled, creamy yoghurt drink, lightly sweetened.",
         pricePence: 400,
         allergens: ["dairy"],
         veganOption: false,
@@ -439,7 +439,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "salted-lassi",
         name: "Himalaya Salt + Black Pepper Lassī",
-        description: null,
+        description: "A savoury chilled yoghurt drink seasoned with Himalayan salt and black pepper.",
         pricePence: 400,
         allergens: ["dairy"],
         veganOption: false,
@@ -447,7 +447,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "mango-lassi",
         name: "Mango Lassī",
-        description: null,
+        description: "A creamy chilled yoghurt drink blended with ripe mango.",
         pricePence: 450,
         allergens: ["dairy"],
         veganOption: false,
@@ -455,7 +455,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "still-water",
         name: "Still Water (bottle)",
-        description: null,
+        description: "A bottle of chilled still water.",
         pricePence: 200,
         allergens: [],
         veganOption: true,
@@ -463,7 +463,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "soft-drinks",
         name: "7up, Coke, Fanta",
-        description: null,
+        description: "A chilled soft drink — choose 7up, Coke or Fanta.",
         pricePence: 200,
         allergens: [],
         veganOption: true,
@@ -471,7 +471,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "rose-lemonade",
         name: "Rose Lemonade",
-        description: null,
+        description: "A sparkling lemonade with a delicate rose flavour.",
         pricePence: 450,
         allergens: [],
         veganOption: true,
@@ -479,7 +479,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "juice",
         name: "Juice",
-        description: null,
+        description: "A glass of chilled fruit juice.",
         pricePence: 200,
         allergens: [],
         veganOption: true,
@@ -487,7 +487,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "latte",
         name: "Latte",
-        description: null,
+        description: "Smooth espresso coffee topped with steamed milk.",
         pricePence: 250,
         allergens: ["dairy"],
         veganOption: false,
@@ -495,7 +495,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "cappuccino",
         name: "Cappuccino",
-        description: null,
+        description: "Espresso coffee with steamed milk and a thick layer of velvety foam.",
         pricePence: 250,
         allergens: ["dairy"],
         veganOption: false,
@@ -503,7 +503,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "caramel-coffee",
         name: "Caramel Coffee",
-        description: null,
+        description: "A creamy coffee blended with sweet caramel.",
         pricePence: 400,
         allergens: ["dairy"],
         veganOption: false,
@@ -511,7 +511,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "masala-tea",
         name: "Masālā Tea",
-        description: null,
+        description: "Traditional Indian spiced chai brewed with milk, ginger and warming spices.",
         pricePence: 200,
         allergens: ["dairy"],
         veganOption: false,
@@ -521,7 +521,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "english-tea",
         name: "English Tea",
-        description: null,
+        description: "A classic cup of English breakfast tea.",
         pricePence: 150,
         allergens: ["dairy"],
         veganOption: false,
@@ -529,7 +529,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "herbal-tea",
         name: "Herbal Tea",
-        description: null,
+        description: "A refreshing, caffeine-free herbal infusion.",
         pricePence: 150,
         allergens: [],
         veganOption: true,
@@ -537,7 +537,7 @@ export const menuCategories: MenuCategory[] = [
       {
         id: "hot-chocolate",
         name: "Hot Chocolate + Marshmallow",
-        description: null,
+        description: "A rich, warming hot chocolate topped with marshmallows.",
         pricePence: 200,
         allergens: ["dairy"],
         veganOption: false,

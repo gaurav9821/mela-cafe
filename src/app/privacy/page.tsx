@@ -25,7 +25,7 @@ export default function PrivacyPage() {
           <section className="space-y-2">
             <h2 className="font-serif text-xl text-forest">2. What we collect</h2>
             <p>
-              We do not operate user accounts, online ordering or payments, and this website does not send us any personal data. The choices you make on our Reservations page stay in your browser. If you call or email us, we receive the details you choose to give us, such as your name, contact details, party size and preferred date and time.
+              We do not operate user accounts, online ordering or payments, and this website does not send us any personal data. If you call or email us, we receive the details you choose to give us, such as your name, contact details, party size and preferred date and time.
             </p>
           </section>
           <section className="space-y-2">

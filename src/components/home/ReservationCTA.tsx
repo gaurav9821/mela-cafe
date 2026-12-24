@@ -14,17 +14,17 @@ export function ReservationCTA() {
       <Mandala className="-right-16 top-10 h-64 w-64 text-cream/15" petals={8} reverse duration={60} />
       <Container className="relative">
         <Reveal direction="scale" className="mx-auto max-w-3xl space-y-6 text-center">
-          <p className="font-display text-sm uppercase tracking-[0.3em] text-marigold">Table reservations</p>
+          <p className="font-display text-sm uppercase tracking-[0.3em] text-marigold">Table bookings &amp; party orders</p>
           <h2 className="font-serif text-4xl font-normal leading-tight sm:text-5xl lg:text-6xl">
             Pull up a chair at the <span className="text-marigold">melā</span>.
           </h2>
           <p className="text-base leading-relaxed text-cream/85 sm:text-lg">
-            An afternoon chai, a family dinner or a weekend catch-up over chaat — we&apos;d love to welcome you.
+            Reserve a table for chai, snacks or dinner — or call us to plan a party or bulk order.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Button href="/reservations" variant="primary" size="lg" className="rounded-full bg-marigold hover:bg-gold-light">
               <CalendarHeart className="h-4 w-4" aria-hidden="true" />
-              Reserve a table
+              Reserve a Table
             </Button>
             {siteConfig.phone && (
               <Button

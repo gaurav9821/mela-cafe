@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Mela Café, check our opening hours, or call us to reserve a table.",
+    "Get in touch with Mela Café, check our opening hours, or call us to reserve a table or plan a party.",
 };
 
 export default function ContactPage() {
@@ -106,7 +106,7 @@ export default function ContactPage() {
               Planning a visit with friends or family?
             </h2>
             <p className="text-sm text-cream/80">
-              Reserve your table ahead of time for a relaxed dining experience.
+              Call us to reserve your table, or to arrange a party or bulk order.
             </p>
           </div>
           <Button href="/reservations" variant="primary" className="shrink-0">

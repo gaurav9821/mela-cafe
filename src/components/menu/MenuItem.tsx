@@ -1,5 +1,6 @@
 import type { Allergen, MenuItem as MenuItemType } from "@/types/menu";
 import { formatPrice } from "@/lib/format";
+import { allergenBadge, veganBadge } from "./markers";
 
 const allergenCode: Record<Allergen, string> = {
   wheat: "W",
@@ -24,19 +25,12 @@ export function MenuItem({
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="font-serif text-lg font-medium text-forest sm:text-xl">{item.name}</h3>
           {item.veganOption && (
-            <span
-              title="Vegan option available"
-              className="inline-flex items-center px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider rounded-full bg-teal/15 text-teal"
-            >
+            <span title="Vegan option available" className={veganBadge}>
               (V)
             </span>
           )}
           {item.allergens.map((allergen) => (
-            <span
-              key={allergen}
-              title={allergen}
-              className="inline-flex items-center px-1.5 py-0.5 text-[10px] font-medium uppercase rounded-xs bg-cream-dark text-charcoal-muted"
-            >
+            <span key={allergen} title={allergen} className={allergenBadge}>
               {allergenCode[allergen]}
             </span>
           ))}
