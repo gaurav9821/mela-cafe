@@ -52,14 +52,14 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${heading.variable} ${inter.variable} ${baloo.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-cream text-charcoal">
+      <body suppressHydrationWarning className="min-h-full flex flex-col bg-cream text-charcoal">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantJsonLd()).replace(/</g, "\\u003c") }}
         />
         <ScrollProgress />
         <Header />
-        <main id="main-content" className="flex-1">
+        <main id="main-content" className="flex-1 overflow-x-clip">
           {children}
         </main>
         <Footer />

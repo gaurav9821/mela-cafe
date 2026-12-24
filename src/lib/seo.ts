@@ -12,6 +12,7 @@ export function restaurantJsonLd() {
     servesCuisine: ["Panjabi", "Indian", brandSubtitle],
     menu: `${url}/menu`,
     acceptsReservations: true,
+    openingHours: ["Mo-Tu 10:00-20:00", "Th-Su 10:00-20:00"],
     ...(phone && { telephone: phone }),
     ...(email && { email }),
     ...(address && {

@@ -6,7 +6,7 @@ const user = process.env.GMAIL_USER;
 const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
 
 export function isEmailConfigured() {
-  return Boolean(user && pass);
+  return process.env.RESERVATION_EMAIL_ENABLED === "true" && Boolean(user && pass);
 }
 
 export function reservationRecipient() {

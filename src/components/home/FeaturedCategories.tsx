@@ -57,7 +57,7 @@ export function FeaturedCategories() {
           />
           <Link
             href="/menu"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold uppercase tracking-wider text-rose hover:text-plum"
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 self-start text-sm md:min-h-0 md:self-auto font-semibold uppercase tracking-wider text-rose hover:text-plum"
           >
             View full menu
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

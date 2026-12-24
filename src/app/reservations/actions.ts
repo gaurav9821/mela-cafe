@@ -127,6 +127,10 @@ export async function submitReservation(
     return { status: "error", message: "Please choose a date in the next few weeks.", fieldErrors: { date: "Invalid date" }, values };
   }
 
+  if (siteConfig.closedWeekdays.includes(requested.getUTCDay())) {
+    return { status: "error", message: "Sorry, we're closed on that day. Please choose another date.", fieldErrors: { date: "Closed" }, values };
+  }
+
   const { subject, text, html, when } = buildEmail(request);
   try {
     await sendMail({ to: reservationRecipient(), replyTo: request.email, subject, text, html });

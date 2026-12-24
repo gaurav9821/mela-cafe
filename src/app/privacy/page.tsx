@@ -25,25 +25,25 @@ export default function PrivacyPage() {
           <section className="space-y-2">
             <h2 className="font-serif text-xl text-forest">2. What we collect</h2>
             <p>
-              We do not operate user accounts, online ordering or payments. The only personal data we collect is what you enter in the table request form on our Reservations page: your name, phone number, email address, party size, preferred date and time, and any notes you add.
+              We do not operate user accounts, online ordering or payments, and this website does not send us any personal data. The choices you make on our Reservations page stay in your browser. If you call or email us, we receive the details you choose to give us, such as your name, contact details, party size and preferred date and time.
             </p>
           </section>
           <section className="space-y-2">
             <h2 className="font-serif text-xl text-forest">3. Why we use it</h2>
             <p>
-              We use these details only to respond to your booking request and to contact you about it. Our lawful basis is your request to us (steps taken at your request before providing a service) and your consent, which you give by ticking the box on the form.
+              We use these details only to respond to your enquiry or booking and to contact you about it. Our lawful basis is taking steps at your request before providing a service.
             </p>
           </section>
           <section className="space-y-2">
             <h2 className="font-serif text-xl text-forest">4. How it is handled</h2>
             <p>
-              Your request is sent by email to our team. It is not stored in a database on this website. The email is delivered and held by Google (Gmail), which acts as our email provider. We do not sell your data or use it for marketing.
+              Bookings are taken by phone. If you email us, your message is delivered and held by Google (Gmail), which acts as our email provider. If you write a review on this website, it is saved only in your own browser and is not sent to us. We do not sell your data or use it for marketing.
             </p>
           </section>
           <section className="space-y-2">
             <h2 className="font-serif text-xl text-forest">5. How long we keep it</h2>
             <p>
-              We keep booking emails only as long as needed to manage your visit and deal with any follow-up, and delete them after that.
+              We keep booking details and emails only as long as needed to manage your visit and deal with any follow-up, and delete them after that.
             </p>
           </section>
           <section className="space-y-2">

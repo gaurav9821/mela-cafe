@@ -23,7 +23,7 @@ export function PopularItems() {
             title="Guest favourites"
             description="A few of the plates and glasses you'll see on almost every table."
           />
-          <Button href="/menu" variant="secondary" size="sm" className="rounded-full">
+          <Button href="/menu" variant="secondary" size="sm" className="shrink-0 self-start rounded-full md:self-auto">
             See the full menu
           </Button>
         </div>

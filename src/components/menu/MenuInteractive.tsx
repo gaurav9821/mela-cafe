@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import { Leaf } from "lucide-react";
 import type { MenuCategory } from "@/types/menu";
 import { MenuItem } from "./MenuItem";
@@ -32,9 +33,9 @@ export function MenuInteractive({ categories }: { categories: MenuCategory[] }) 
 
   return (
     <div className="space-y-12">
-      <div className="sticky top-[84px] z-20 -mx-4 bg-cream/90 px-4 py-4 backdrop-blur-md sm:mx-0 sm:rounded-full sm:px-3 sm:shadow-md sm:ring-1 sm:ring-cream-dark">
+      <div className="sticky top-[84px] z-20 -mx-4 bg-cream/90 px-4 py-4 backdrop-blur-md sm:mx-0 sm:rounded-3xl sm:px-3 lg:rounded-full sm:shadow-md sm:ring-1 sm:ring-cream-dark">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div role="group" aria-label="Filter menu by category" className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:pb-0">
+          <div role="group" aria-label="Filter menu by category" className="-mx-4 flex scroll-px-4 gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none] sm:-mx-3 sm:scroll-px-3 sm:px-3 lg:mx-0 lg:min-w-0">
             {filters.map((f) => {
               const isSelected = activeCategory === f.id;
               const theme = f.id === "all" ? themes[4] : themeFor(f.id);
@@ -43,9 +44,12 @@ export function MenuInteractive({ categories }: { categories: MenuCategory[] }) 
                   key={f.id}
                   type="button"
                   aria-pressed={isSelected}
-                  onClick={() => setActiveCategory(f.id)}
+                  onClick={(e) => {
+                    setActiveCategory(f.id);
+                    e.currentTarget.scrollIntoView({ inline: "center", block: "nearest", behavior: shouldReduceMotion ? "auto" : "smooth" });
+                  }}
                   className={cn(
-                    "relative isolate shrink-0 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron sm:text-sm",
+                    "relative isolate min-h-11 shrink-0 rounded-full px-4 py-2 lg:min-h-0 text-xs font-semibold uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron sm:text-sm",
                     isSelected ? "text-white" : "bg-white text-charcoal ring-1 ring-cream-dark hover:text-forest"
                   )}
                 >
@@ -67,7 +71,7 @@ export function MenuInteractive({ categories }: { categories: MenuCategory[] }) 
             aria-pressed={veganOnly}
             onClick={() => setVeganOnly((v) => !v)}
             className={cn(
-              "inline-flex shrink-0 items-center gap-2 self-start rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal lg:self-auto",
+              "inline-flex min-h-11 shrink-0 items-center gap-2 self-start lg:min-h-0 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal lg:self-auto",
               veganOnly ? "bg-teal text-white shadow-md" : "bg-white text-teal ring-1 ring-teal/40 hover:bg-teal/10"
             )}
           >

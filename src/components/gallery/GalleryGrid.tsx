@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import { X, ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import type { GalleryCategory, GalleryItem } from "@/types/gallery";
 import { cn } from "@/lib/cn";
@@ -71,7 +72,7 @@ export function GalleryGrid({ items, categories }: GalleryGridProps) {
               aria-pressed={isSelected}
               onClick={() => setFilter(f.id)}
               className={cn(
-                "relative isolate rounded-full px-5 py-2 text-sm font-semibold uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron",
+                "relative isolate min-h-11 rounded-full px-5 py-2 lg:min-h-0 text-sm font-semibold uppercase tracking-wider transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron",
                 isSelected ? "text-white" : "bg-white text-charcoal ring-1 ring-cream-dark hover:text-forest"
               )}
             >
@@ -165,7 +166,7 @@ export function GalleryGrid({ items, categories }: GalleryGridProps) {
                   onClick={(e) => e.stopPropagation()}
                   className="flex w-full max-w-5xl flex-col items-center"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl ring-4 ring-marigold">
+                  <div className="relative aspect-[4/3] max-h-[72dvh] w-full overflow-hidden rounded-2xl ring-4 ring-marigold">
                     <Image src={activeItem.src} alt={activeItem.alt} fill sizes="90vw" className="object-contain" />
                   </div>
                   <figcaption className="mt-4 text-center text-cream">

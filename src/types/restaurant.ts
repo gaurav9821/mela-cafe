@@ -29,7 +29,9 @@ export interface SiteConfig {
   } | null;
   directionsUrl: string | null;
   openingHours: OpeningHour[] | null;
+  closedWeekdays: number[];
   socials: SocialLink[];
+  googleReviewsUrl: string;
   dietaryNote: string;
   story: string[];
 }

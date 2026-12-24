@@ -9,6 +9,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 
 const previewImages = [
+  { src: "/images/cafe/glimpse-00.jpg", alt: "Guest enjoying makkī dī rotī and saag at Mela Café" },
   { src: "/images/cafe/glimpse-01.jpg", alt: "Guests dining together at Mela Café" },
   { src: "/images/cafe/glimpse-07.jpg", alt: "Family celebration at Mela Café" },
   { src: "/images/cafe/glimpse-09.jpg", alt: "Guests enjoying dessert at Mela Café" },

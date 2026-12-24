@@ -20,8 +20,18 @@ export const siteConfig: SiteConfig = {
     country: "United Kingdom",
   },
   directionsUrl: "https://maps.app.goo.gl/2zLsgpYFXMpZRpe97",
-  openingHours: null,
-  socials: [],
+  openingHours: [
+    { days: "Monday – Tuesday", hours: "10am – 8pm" },
+    { days: "Wednesday", hours: "Closed" },
+    { days: "Thursday – Sunday", hours: "10am – 8pm" },
+  ],
+  closedWeekdays: [3],
+  socials: [
+    { label: "Instagram", href: "https://www.instagram.com/melapanjabikitchen/" },
+    { label: "Facebook", href: "https://www.facebook.com/p/mela-panjabi-Windsor-61596577053120/" },
+  ],
+  googleReviewsUrl:
+    "https://www.google.com/search?q=mela+panjabi+kitchen#lrd=0x48767b0046943bfd:0x4b1686348aa7d0b,1,,,,",
   dietaryNote:
     "All items are vegetarian. If you have any food allergies or require the Vegan option please discuss with hospitality staff. All items may contain traces of nuts and soya.",
   story: [

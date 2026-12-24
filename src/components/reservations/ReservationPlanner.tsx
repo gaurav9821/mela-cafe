@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import { CalendarDays, Clock, Minus, PartyPopper, Phone, Plus, Users, Utensils } from "lucide-react";
 import confetti from "canvas-confetti";
 import { siteConfig } from "@/config/site";
@@ -26,7 +27,7 @@ function upcomingDays(count: number) {
     const d = new Date(today);
     d.setDate(today.getDate() + i);
     return d;
-  });
+  }).filter((d) => !siteConfig.closedWeekdays.includes(d.getDay()));
 }
 
 const fmt = (d: Date, opts: Intl.DateTimeFormatOptions) =>
@@ -177,7 +178,7 @@ export function ReservationPlanner({ emailEnabled }: { emailEnabled: boolean }) 
               onClick={() => setGuests((g) => Math.max(1, g - step))}
               disabled={guests <= 1}
               aria-label="Fewer guests"
-              className="grid h-10 w-10 place-items-center rounded-full ring-1 ring-cream-dark hover:bg-cream disabled:opacity-40"
+              className="grid h-11 w-11 place-items-center rounded-full ring-1 ring-cream-dark hover:bg-cream disabled:opacity-40"
             >
               <Minus className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -186,7 +187,7 @@ export function ReservationPlanner({ emailEnabled }: { emailEnabled: boolean }) 
               onClick={() => setGuests((g) => Math.min(maxGuests, g + step))}
               disabled={guests >= maxGuests}
               aria-label="More guests"
-              className="grid h-10 w-10 place-items-center rounded-full ring-1 ring-cream-dark hover:bg-cream disabled:opacity-40"
+              className="grid h-11 w-11 place-items-center rounded-full ring-1 ring-cream-dark hover:bg-cream disabled:opacity-40"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -227,7 +228,7 @@ export function ReservationPlanner({ emailEnabled }: { emailEnabled: boolean }) 
                     )}
                   >
                     <span className="text-[11px] uppercase tracking-wider opacity-80">
-                      {i === 0 ? "Today" : fmt(d, { weekday: "short" })}
+                      {isoDate(d) === isoDate(new Date()) ? "Today" : fmt(d, { weekday: "short" })}
                     </span>
                     <span className="font-serif text-2xl">{fmt(d, { day: "numeric" })}</span>
                     <span className="text-[11px] opacity-80">{fmt(d, { month: "short" })}</span>

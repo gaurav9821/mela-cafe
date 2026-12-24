@@ -40,7 +40,7 @@ export default function ContactPage() {
                 Email:{" "}
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="inline-flex items-center gap-1.5 text-forest font-medium hover:underline"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-forest font-medium hover:underline"
                 >
                   <Mail className="h-4 w-4" aria-hidden="true" />
                   <span>{siteConfig.email}</span>

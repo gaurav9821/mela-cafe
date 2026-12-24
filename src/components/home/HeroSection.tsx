@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import { useRef } from "react";
 import { ArrowRight, CalendarHeart, Leaf } from "lucide-react";
 import { Container } from "@/components/ui/Container";
@@ -63,7 +64,7 @@ export function HeroSection() {
               {...fadeUp(0.15)}
               className="font-serif text-4xl font-normal leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl"
             >
-              {first}.{" "}
+              {first}{rest.length > 0 && "."}{" "}
               <span className="relative inline-block text-marigold">
                 {rest.join(". ")}
                 <svg

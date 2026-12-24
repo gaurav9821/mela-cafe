@@ -5,7 +5,8 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone, CalendarHeart } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import { mainNav, reservationCta } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { Wordmark } from "./Wordmark";
@@ -105,7 +106,7 @@ export function MobileNavigation() {
                         type="button"
                         onClick={close}
                         aria-label="Close navigation menu"
-                        className="grid h-10 w-10 place-items-center rounded-full bg-cream/10 text-cream transition-colors hover:bg-cream/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold"
+                        className="grid h-11 w-11 place-items-center rounded-full bg-cream/10 text-cream transition-colors hover:bg-cream/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marigold"
                       >
                         <X className="h-5 w-5" aria-hidden="true" />
                       </button>

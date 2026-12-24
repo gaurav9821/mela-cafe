@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { SocialIcon } from "@/components/ui/BrandIcons";
 import { PhulkariBand } from "@/components/decor/PhulkariBand";
 import { Mandala } from "@/components/decor/Mandala";
 import { Wordmark } from "./Wordmark";
@@ -32,12 +33,12 @@ export function Footer() {
           {/* Navigation Column */}
           <div>
             <h3 className="font-serif text-lg text-marigold mb-4">Explore</h3>
-            <ul className="space-y-2.5 text-sm">
+            <ul className="text-sm md:space-y-2.5">
               {mainNav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-cream/85 hover:text-gold transition-colors"
+                    className="flex min-h-11 items-center text-cream/85 hover:text-gold transition-colors md:inline md:min-h-0"
                   >
                     {item.label}
                   </Link>
@@ -46,7 +47,7 @@ export function Footer() {
               <li>
                 <Link
                   href={reservationCta.href}
-                  className="text-gold hover:text-gold-light font-medium transition-colors"
+                  className="flex min-h-11 items-center text-gold hover:text-gold-light font-medium transition-colors md:inline md:min-h-0"
                 >
                   {reservationCta.label}
                 </Link>
@@ -57,12 +58,12 @@ export function Footer() {
           {/* Contact Column */}
           <div>
             <h3 className="font-serif text-lg text-marigold mb-4">Contact</h3>
-            <ul className="space-y-3 text-sm text-cream/85">
+            <ul className="space-y-1 text-sm text-cream/85 md:space-y-3">
               {siteConfig.phone && (
                 <li>
                   <a
                     href={`tel:${siteConfig.phone.replace(/\s+/g, "")}`}
-                    className="inline-flex items-center gap-2.5 hover:text-gold transition-colors"
+                    className="inline-flex min-h-11 items-center gap-2.5 md:min-h-0 hover:text-gold transition-colors"
                   >
                     <Phone className="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
                     <span>{siteConfig.phone}</span>
@@ -73,7 +74,7 @@ export function Footer() {
                 <li>
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="inline-flex items-center gap-2.5 hover:text-gold transition-colors"
+                    className="inline-flex min-h-11 items-center gap-2.5 md:min-h-0 hover:text-gold transition-colors"
                   >
                     <Mail className="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
                     <span>{siteConfig.email}</span>
@@ -96,6 +97,22 @@ export function Footer() {
                   <span>United Kingdom (Address to be announced)</span>
                 </li>
               )}
+            </ul>
+            <ul className="mt-5 flex flex-wrap gap-3">
+              {[...siteConfig.socials, { label: "Google reviews", href: siteConfig.googleReviewsUrl }].map((social) => (
+                <li key={social.href}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label + " (opens in a new tab)"}
+                    title={social.label}
+                    className="grid h-11 w-11 place-items-center rounded-full bg-white text-charcoal transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  >
+                    <SocialIcon label={social.label} className="h-5 w-5" />
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -129,7 +146,7 @@ export function Footer() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="hover:text-gold transition-colors"
+                className="inline-flex min-h-11 items-center hover:text-gold transition-colors md:min-h-0"
               >
                 {item.label}
               </Link>

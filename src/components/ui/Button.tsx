@@ -38,7 +38,7 @@ const variantStyles: Record<ButtonVariant, string> = {
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
-  sm: "px-4 py-2 text-xs tracking-wider uppercase",
+  sm: "min-h-11 px-4 py-2 sm:min-h-0 text-xs tracking-wider uppercase",
   md: "px-6 py-3 text-sm tracking-wide uppercase",
   lg: "px-8 py-4 text-sm tracking-widest uppercase",
 };

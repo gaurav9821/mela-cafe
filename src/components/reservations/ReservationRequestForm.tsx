@@ -2,7 +2,8 @@
 
 import { useActionState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import { CheckCircle2, Loader2, Phone, Send } from "lucide-react";
 import confetti from "canvas-confetti";
 import { submitReservation } from "@/app/reservations/actions";
